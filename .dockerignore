@@ -1,0 +1,14 @@
+# Historial de Git: no lo necesita ninguna imagen
+.git
+
+# Secretos: nunca deben llegar al motor ni a una imagen
+secretos
+**/.env
+**/tunel.env
+**/*.pem
+**/*.key
+**/.pgpass
+**/*.htpasswd
+
+# Documentacion del portfolio
+docs

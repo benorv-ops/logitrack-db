@@ -1,0 +1,14 @@
+# Secretos de Docker (contrasenas, token del tunel, clave de cifrado)
+secretos/
+
+# Variables de entorno
+.env
+tunel.env
+
+# Certificados y claves privadas
+*.pem
+*.key
+
+# Credenciales de PostgreSQL y de Apache
+.pgpass
+*.htpasswd

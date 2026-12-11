@@ -1,0 +1,36 @@
+# docker-compose.yml - LogiTrack-DB version Docker
+# Paso 5: solo la base de datos. El web (paso 6) y el simulador
+# (paso 8) se anadiran en sus pasos.
+# Se ejecuta desde /home/beni/logitrack-db/docker.
+
+name: logitrack
+
+services:
+  db:
+    build:
+      context: ..
+      dockerfile: docker/db/Dockerfile
+    image: logitrack-db:1.2
+    container_name: logitrack-db
+    env_file: .env
+    environment:
+      TZ: Europe/Madrid
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - interna
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d logitrack_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 120s
+
+volumes:
+  pgdata:
+
+networks:
+  interna:
+    internal: true

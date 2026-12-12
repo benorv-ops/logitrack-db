@@ -1,0 +1,689 @@
+/* =========================================================
+   ESTILOS DEL PANEL WEB · LogiTrack-DB
+   Basado en el CSS de clase (tarjetas, botones y formularios)
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f2f4f7;
+    color: #222;
+}
+
+/* ---------- Estructura: menu lateral + contenido ---------- */
+.app {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    min-height: 100vh;
+}
+
+.app > * {
+    min-width: 0;
+}
+
+.lateral {
+    background: #17365d;
+    color: #fff;
+    padding: 22px 16px;
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    font-size: 19px;
+    margin-bottom: 6px;
+}
+
+.logo {
+    width: 28px;
+    height: 28px;
+}
+
+.sub {
+    font-size: 11px;
+    color: #9fb3cf;
+    margin-bottom: 26px;
+}
+
+.menu a {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    color: #d6e0ee;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.menu a:hover {
+    background: #1f4573;
+}
+
+.menu a.activo {
+    background: #285a8f;
+    color: #fff;
+    font-weight: bold;
+}
+
+.menu .i {
+    width: 18px;
+    text-align: center;
+}
+
+.principal {
+    padding: 22px 28px;
+}
+
+.cab {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.cab h1 {
+    margin: 0;
+    color: #17365d;
+    font-size: 22px;
+}
+
+.usuario {
+    font-size: 13px;
+    color: #666;
+}
+
+/* ---------- Tarjetas y botones (de clase) ---------- */
+.tarjeta {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+
+.boton {
+    display: inline-block;
+    background: #17365d;
+    color: white;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 6px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.boton:hover {
+    background: #285a8f;
+}
+
+.boton.sec {
+    background: #fff;
+    color: #17365d;
+    border: 1px solid #17365d;
+}
+
+.usuario .boton {
+    padding: 7px 14px;
+    margin-left: 6px;
+}
+
+h2 {
+    color: #17365d;
+    font-size: 16px;
+    margin: 0;
+}
+
+/* ---------- Indicadores ---------- */
+.indicadores {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+.ind {
+    border-top: 5px solid;
+}
+
+.ind .t {
+    font-size: 13px;
+    color: #555;
+}
+
+.ind .n {
+    font-size: 34px;
+    font-weight: bold;
+    color: #17365d;
+    margin-top: 6px;
+}
+
+.ind .p {
+    font-size: 12px;
+    color: #777;
+    margin-top: 4px;
+}
+
+.ind-reg { border-color: #7C3AED; background: #F3EEFE; }
+.ind-rep { border-color: #2563EB; background: #EAF1FE; }
+.ind-ent { border-color: #15803D; background: #E9F6EE; }
+.ind-inc { border-color: #DC2626; background: #FEE2E2; }
+.ind-inc .t { color: #991B1B; font-weight: bold; }
+
+/* Solo cuando hay incidencias abiertas */
+.ind-inc.alerta { background: #DC2626; }
+.ind-inc.alerta .t,
+.ind-inc.alerta .n,
+.ind-inc.alerta .p { color: #fff; }
+
+/* ---------- Etiquetas de estado (texto blanco) ---------- */
+.et {
+    display: inline-block;
+    color: #fff;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+.registrado { background: #7C3AED; }
+.en_reparto { background: #2563EB; }
+.entregado  { background: #15803D; }
+.incidencia { background: #DC2626; }
+.devuelto   { background: #475569; }
+
+/* ---------- Seguimiento de repartidores ---------- */
+.seg-cab {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.refresco {
+    font-size: 12px;
+    color: #15803D;
+    background: #e7f5ec;
+    padding: 4px 10px;
+    border-radius: 12px;
+}
+
+.seg {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 16px;
+}
+
+.seg > * {
+    min-width: 0;
+}
+
+.ruta {
+    border: 1px solid #e3e8ef;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    cursor: pointer;
+}
+
+.ruta.sel {
+    border: 2px solid #2563EB;
+    background: #f5f8ff;
+}
+
+.ruta .r1 {
+    font-weight: bold;
+    color: #17365d;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.punto {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.ruta .r2 {
+    font-size: 12px;
+    color: #666;
+    margin: 4px 0 8px;
+}
+
+.barra {
+    height: 8px;
+    background: #e3e8ef;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.barra div {
+    height: 100%;
+}
+
+.ruta .r3 {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #444;
+    margin: 6px 0 8px;
+}
+
+.ruta a {
+    font-size: 12px;
+    color: #17365d;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.vacio {
+    color: #777;
+    font-size: 14px;
+    padding: 12px 0;
+}
+
+#mapa {
+    height: 470px;
+    border-radius: 8px;
+    border: 1px solid #e3e8ef;
+}
+
+/* Posicion actual que "late" en el mapa */
+.pulso {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    position: relative;
+}
+
+.pulso::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 3px solid currentColor;
+    animation: latido 1.6s ease-out infinite;
+}
+
+@keyframes latido {
+    from { transform: scale(1); opacity: .8; }
+    to   { transform: scale(3.2); opacity: 0; }
+}
+
+.local {
+    background: #17365d;
+    color: #fff;
+    font-weight: bold;
+    font-size: 13px;
+    width: 22px;
+    height: 22px;
+    border-radius: 5px;
+    text-align: center;
+    line-height: 22px;
+}
+
+/* ---------- Grafico circular y ultimos envios ---------- */
+.abajo {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.abajo > * {
+    min-width: 0;
+}
+
+.donut {
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    position: relative;
+    margin: 16px auto;
+}
+
+.donut::after {
+    content: "";
+    position: absolute;
+    inset: 42px;
+    background: #fff;
+    border-radius: 50%;
+}
+
+.centro {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+.centro b {
+    font-size: 30px;
+    color: #17365d;
+}
+
+.centro span {
+    font-size: 12px;
+    color: #666;
+}
+
+.ley div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    margin: 8px 0;
+}
+
+.ley i {
+    width: 13px;
+    height: 13px;
+    border-radius: 3px;
+    display: inline-block;
+}
+
+.ley b {
+    margin-left: auto;
+}
+
+.nota {
+    font-size: 12px;
+    color: #888;
+    margin-top: 14px;
+}
+
+.leyenda-estados {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.tabla-env {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+    font-size: 13px;
+}
+
+th {
+    text-align: left;
+    color: #666;
+    padding: 9px 10px;
+    border-bottom: 2px solid #e3e8ef;
+}
+
+td {
+    padding: 9px 10px;
+    border-top: 1px solid #eef1f5;
+}
+
+td a {
+    color: #17365d;
+    font-weight: bold;
+}
+
+/* ---------- Formularios (de clase) ---------- */
+form.formulario {
+    max-width: 760px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+
+.formulario h2 {
+    margin: 22px 0 4px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #eef1f5;
+    font-size: 15px;
+}
+
+.formulario h2:first-of-type {
+    margin-top: 0;
+}
+
+.rej {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 18px;
+}
+
+.ancho {
+    grid-column: 1 / -1;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    background: #fff;
+}
+
+.ayuda {
+    font-size: 12px;
+    color: #888;
+    margin-top: 4px;
+}
+
+.err input,
+.err select {
+    border-color: #DC2626;
+    background: #FEF2F2;
+}
+
+.err .ayuda {
+    color: #DC2626;
+    font-weight: bold;
+}
+
+.check {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-top: 18px;
+}
+
+.check input {
+    width: auto;
+}
+
+form .boton {
+    width: 100%;
+    margin-top: 25px;
+}
+
+.oblig {
+    font-size: 12px;
+    color: #888;
+    margin-top: 10px;
+}
+
+.error-mensaje {
+    background: #FEE2E2;
+    border-left: 5px solid #DC2626;
+    color: #991B1B;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 18px;
+    max-width: 760px;
+}
+
+.resultado {
+    max-width: 560px;
+    text-align: center;
+    padding: 36px;
+}
+
+.ok {
+    color: #15803D;
+    font-size: 54px;
+    line-height: 1;
+}
+
+.resultado h2 {
+    font-size: 22px;
+    margin: 10px 0 18px;
+}
+
+.resumen {
+    text-align: left;
+    background: #f6f8fb;
+    border-radius: 8px;
+    padding: 14px 18px 14px 148px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.resumen b {
+    display: inline-block;
+    width: 130px;
+    margin-left: -130px;
+    color: #555;
+}
+
+/* Datos que en movil se muestran dentro de otra columna */
+.solo-movil {
+    display: none;
+    color: #666;
+    font-size: 12px;
+}
+
+.botones {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.buscador {
+    display: flex;
+    gap: 10px;
+    max-width: 560px;
+    margin-bottom: 18px;
+}
+
+.buscador .boton {
+    width: auto;
+    margin: 0;
+}
+
+/* ---------- Login ---------- */
+.login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login form {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .08);
+}
+
+.login .cabl {
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.login .cabl .n {
+    font-size: 24px;
+    font-weight: bold;
+    color: #17365d;
+}
+
+.login .cabl .s {
+    font-size: 13px;
+    color: #666;
+    margin-top: 4px;
+}
+
+.login .error-mensaje {
+    margin: 16px 0 0;
+}
+
+.pie {
+    font-size: 11px;
+    color: #888;
+    text-align: center;
+    margin-top: 14px;
+}
+
+/* ---------- Movil y tableta (RW08) ---------- */
+@media (max-width: 700px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .lateral { padding: 14px 14px 10px; }
+    .sub { display: none; }
+    .marca { margin-bottom: 10px; font-size: 17px; }
+    .menu { display: flex; flex-wrap: wrap; gap: 6px; }
+    .menu a { padding: 8px 10px; font-size: 13px; margin: 0; }
+    .principal { padding: 14px; }
+    .cab h1 { font-size: 19px; }
+    .indicadores { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .ind .n { font-size: 28px; }
+    .ind .p { display: none; }
+    .seg { grid-template-columns: 1fr; }
+    #mapa { height: 300px; }
+    .abajo { grid-template-columns: 1fr; }
+    .rej { grid-template-columns: 1fr; }
+    form.formulario { padding: 18px; }
+    .resultado { padding: 24px 18px; }
+    .resumen { padding-left: 128px; }
+    .resumen b { width: 110px; margin-left: -110px; }
+    .solo-pc { display: none; }
+    .solo-movil { display: inline; }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+    .indicadores { grid-template-columns: 1fr 1fr; }
+    .seg { grid-template-columns: 1fr; }
+    .abajo { grid-template-columns: 1fr; }
+}
+
+/* ---------- Paginacion del listado de clientes ---------- */
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin-top: 16px;
+    flex-wrap: wrap;
+}
+

@@ -1,0 +1,264 @@
+/* =========================================================
+   DOCUMENTOS IMPRIMIBLES: justificante y etiquetas
+   En pantalla: vista previa con aspecto de papel.
+   Al imprimir: solo el documento, sin la barra de botones.
+   ========================================================= */
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #111;
+    background: #e5e7eb;          /* gris: alrededor del "papel" */
+}
+
+/* ---------- Barra de la vista previa ---------- */
+.barra-doc {
+    position: sticky;
+    top: 0;
+    display: flex;
+    gap: 10px;
+    padding: 10px 16px;
+    background: #17365d;
+}
+
+.barra-doc button,
+.barra-doc a {
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 6px;
+    background: #fff;
+    color: #17365d;
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.doc-error {
+    margin: 30px auto;
+    max-width: 600px;
+    padding: 12px 16px;
+    background: #fee2e2;
+    color: #991b1b;
+    font-weight: bold;
+}
+
+/* ---------- Justificante: hoja A4 con dos ejemplares ---------- */
+.hoja {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto;
+    padding: 10mm;
+    box-sizing: border-box;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.justificante {
+    height: 128mm;                /* media hoja menos la linea de corte */
+    box-sizing: border-box;
+    padding: 6mm;
+    border: 1px solid #111;
+    font-size: 12pt;
+}
+
+.doc-cab {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid #111;
+    padding-bottom: 3mm;
+}
+
+.doc-logo {
+    width: 18px;
+    vertical-align: middle;
+    margin-right: 6px;
+}
+
+.doc-titulo {
+    text-align: right;
+    font-weight: bold;
+}
+
+.doc-codigo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 3mm 0;
+}
+
+.doc-dos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+    border-top: 1px solid #999;
+    border-bottom: 1px solid #999;
+    padding: 3mm 0;
+    line-height: 1.5;
+}
+
+.doc-datos {
+    margin-top: 3mm;
+    line-height: 1.6;
+}
+
+.doc-nota {
+    margin-top: 4mm;
+    font-size: 10pt;
+    color: #444;
+}
+
+.corte {
+    height: 20mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #666;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+/* ---------- Etiquetas: 100 x 150 mm, una por bulto ---------- */
+.etiqueta {
+    width: 100mm;
+    height: 150mm;
+    margin: 20px auto;
+    padding: 4mm;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #111;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 2.5mm;
+    font-size: 11pt;
+}
+
+/* Banda del servicio: fondo negro con texto blanco */
+.et-banda {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5mm 4mm;              /* banda alta: el servicio se ve de un vistazo */
+    background: #111;
+    color: #fff;
+    font-size: 15pt;
+    font-weight: bold;
+    text-transform: uppercase;     /* el servicio en mayusculas (solo presentacion) */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;     /* imprime el fondo negro (por defecto no se imprimen fondos) */
+}
+
+.et-logo {
+    width: 20px;
+    vertical-align: middle;
+    margin-right: 5px;
+}
+
+.et-de {
+    font-size: 9pt;
+    color: #333;
+    border-bottom: 1px solid #999;
+    padding-bottom: 2mm;
+}
+
+.et-rotulo {
+    font-size: 9pt;
+    font-weight: bold;
+}
+
+.et-nombre {
+    font-size: 13pt;
+    font-weight: bold;
+}
+
+.et-destino {
+    display: flex;
+    align-items: center;
+    gap: 3mm;
+    margin-top: 2mm;
+}
+
+.et-cp {
+    border: 3px solid #111;
+    padding: 1mm 3mm;
+    font-size: 24pt;
+    font-weight: bold;
+}
+
+.et-ciudad {
+    font-size: 16pt;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.et-barras {
+    text-align: center;
+    border-top: 1px solid #999;
+    border-bottom: 1px solid #999;
+    padding: 2mm 0;
+}
+
+.et-barras svg {
+    max-width: 100%;
+}
+
+/* Bulto y peso: dos recuadros grandes al final de la etiqueta */
+.et-datos {
+    margin-top: auto;              /* empuja los recuadros al final */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2mm;
+}
+
+.et-datos div {
+    border: 2px solid #111;
+    text-align: center;
+    font-size: 18pt;
+    font-weight: bold;
+    padding: 1mm;
+}
+
+.et-datos small {
+    display: block;
+    font-size: 8pt;
+}
+
+.et-fragil {
+    padding: 2mm;
+    border: 2px solid #111;
+    text-align: center;
+    font-weight: bold;
+    font-size: 12pt;
+}
+
+/* ---------- Al imprimir ---------- */
+@media print {
+    body {
+        background: #fff;
+    }
+
+    .barra-doc {
+        display: none;             /* los botones no salen en el papel */
+    }
+
+    .hoja,
+    .etiqueta {
+        margin: 0;
+        box-shadow: none;
+    }
+
+    .hoja {
+        width: 210mm;
+        min-height: 0;
+        padding: 10mm;             /* margen dentro de la hoja (@page sin margen) */
+    }
+
+    .etiqueta {
+        border: 0;                 /* el borde lo da la propia pegatina */
+    }
+
+    .etiqueta + .etiqueta {
+        break-before: page;        /* cada etiqueta en su propia hoja */
+    }
+}

@@ -1,5 +1,6 @@
 # docker-compose.yml - LogiTrack-DB version Docker
 # Paso 5: solo la base de datos. El web (paso 6) y el simulador
+# Paso 6: base de datos y panel web. El simulador (paso 8)
 # (paso 8) se anadiran en sus pasos.
 # Se ejecuta desde /home/beni/logitrack-db/docker.
 
@@ -28,9 +29,30 @@ services:
       retries: 5
       start_period: 120s
 
+  web:
+    build:
+      context: ..
+      dockerfile: docker/web/Dockerfile
+    image: logitrack-web:1.0
+    container_name: logitrack-web
+    environment:
+      TZ: Europe/Madrid
+    volumes:
+      - ../secretos/logitrack.htpasswd:/etc/apache2/logitrack.htpasswd:ro
+    ports:
+      - "127.0.0.1:8080:80"
+    networks:
+      - interna
+      - frontal
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   pgdata:
 
 networks:
   interna:
     internal: true
+  frontal:

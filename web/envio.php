@@ -21,6 +21,7 @@
 require_once "comun.php";
 
 $bd = requerir_sesion();
+requerir_escritura();
 
 // Servicios activos para la lista (el nocturno no aparece)
 $servicios = $bd->query("SELECT codigo, nombre, plazo_horas

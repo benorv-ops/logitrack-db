@@ -19,7 +19,8 @@
 */
 require_once "comun.php";
 
-$bd = requerir_sesion();
+$bd =requerir_sesion();
+requerir_escritura();
 
 $campos = ["nif", "tipo_cliente", "nombre", "telefono", "email", "direccion", "codigo_postal", "ciudad"];
 $valores = [];

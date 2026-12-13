@@ -9,5 +9,6 @@
 define("BD_HOST", "db");     // servicio db de Compose (red interna)
 define("BD_PUERTO", "5432");
 define("BD_NOMBRE", "logitrack_db");
-define("ROL_PANEL", "rol_operador"); // solo entran los miembros de este rol
+define("ROL_PANEL", "rol_operador"); // acceso completo: consultas y altas
+define("ROL_CONSULTA", "rol_consulta"); // solo lectura (paso 7)
 define("SESION_MINUTOS", 15);        // la sesion caduca sin actividad

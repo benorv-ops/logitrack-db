@@ -83,6 +83,16 @@ function requerir_sesion($renovar = true)
     }
 }
 
+function requerir_escritura()
+{
+    // Solo lectura (consulta1): las paginas de alta vuelven al panel (paso 7)
+    if (!empty($_SESSION["solo_lectura"])) {
+        header("Location: index.php");
+        exit;
+    }
+}
+
+
 // ---------------------------------------------------------
 // Token CSRF: numero aleatorio que va oculto en cada formulario.
 // Si un formulario llega sin el token correcto, no se procesa
@@ -166,6 +176,11 @@ function cabecera($titulo, $activo)
         "buscar_cliente.php" => ["☷", "Clientes"],
         "hoja_ruta.php" => ["☰", "Hoja de ruta"],
     ];
+    // Solo lectura (consulta1): sin las opciones de alta (paso 7)
+    if (!empty($_SESSION["solo_lectura"])) {
+        unset($menu["cliente.php"], $menu["envio.php"]);
+    }
+
     ?>
 <!DOCTYPE html>
 <html lang="es">

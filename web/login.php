@@ -9,7 +9,7 @@
         │
  ¿Conecta a PostgreSQL con esos datos? ── (No) ──► ❌ mensaje generico
         │
- ¿Es miembro de rol_operador? ── (No) ──► ❌ mensaje generico
+ ¿Es miembro de rol_operador o de rol_consulta? ── (No) ──► ❌ mensaje generico
         │
  ✅ Nuevo identificador de sesion + datos en la sesion ──► index.php
 */
@@ -35,18 +35,21 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         try {
             $bd = conectar_con($usuario, $clave);
 
-            // Solo entran los miembros de rol_operador (apartado 9)
-            $sql = "SELECT pg_has_role(current_user, :rol, 'MEMBER') AS miembro";
+            // Entran rol_operador (todo) y rol_consulta (solo lectura, paso 7)
+            $sql = "SELECT pg_has_role(current_user, :operador, 'MEMBER') AS operador,
+                           pg_has_role(current_user, :consulta, 'MEMBER') AS consulta";
             $consulta = $bd->prepare($sql);
-            $consulta->execute([":rol" => ROL_PANEL]);
+            $consulta->execute([":operador" => ROL_PANEL, ":consulta" => ROL_CONSULTA]);
             $fila = $consulta->fetch();
 
-            if ($fila["miembro"]) {
+            if ($fila["operador"] || $fila["consulta"]) {
                 // Nuevo identificador de sesion: evita reutilizar uno anterior
                 session_regenerate_id(true);
                 $_SESSION["usuario"] = $usuario;
                 $_SESSION["clave"] = $clave;
                 $_SESSION["ultima_actividad"] = time();
+                // Solo lectura si no es operador (consulta1)
+                $_SESSION["solo_lectura"] = !$fila["operador"];
                 header("Location: index.php");
                 exit;
             }

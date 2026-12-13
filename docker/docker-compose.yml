@@ -49,6 +49,25 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+  simulador:
+    image: postgres:17.12-trixie
+    container_name: logitrack-simulador
+    command: ["bash", "/simulador/simular.sh"]
+    environment:
+      TZ: Europe/Madrid
+      PGHOST: db
+      PGUSER: simulador1
+      PGDATABASE: logitrack_db
+      PGPASSWORD: ${SIMULADOR1_PASSWORD}
+    volumes:
+      - ./simulador/simular.sh:/simulador/simular.sh:ro
+    networks:
+      - interna
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
 volumes:
   pgdata:
 

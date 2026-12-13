@@ -9,6 +9,6 @@
 
 while true
 do
-    psql -w -q -t -c "SET ROLE rol_simulacion; SELECT logitrack.ciclo_simulacion();"
+    psql -w -q -t -A -c "SET ROLE rol_simulacion; SELECT logitrack.ciclo_simulacion();"
     sleep 15
 done

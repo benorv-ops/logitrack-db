@@ -13,6 +13,7 @@ services:
       dockerfile: docker/db/Dockerfile
     image: logitrack-db:1.2
     container_name: logitrack-db
+    mem_limit: 384m
     env_file: .env
     environment:
       TZ: Europe/Madrid
@@ -35,6 +36,7 @@ services:
       dockerfile: docker/web/Dockerfile
     image: logitrack-web:1.0
     container_name: logitrack-web
+    mem_limit: 192m
     environment:
       TZ: Europe/Madrid
     volumes:
@@ -52,6 +54,9 @@ services:
   simulador:
     image: postgres:17.12-trixie
     container_name: logitrack-simulador
+    mem_limit: 64m
+    init: true
+    stop_signal: SIGTERM
     command: ["bash", "/simulador/simular.sh"]
     environment:
       TZ: Europe/Madrid

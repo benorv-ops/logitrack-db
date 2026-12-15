@@ -1,0 +1,9 @@
+# Plantilla del tunel de Cloudflare (paso 11).
+# Copiar como secretos/config.yml y cambiar <UUID> por el identificador del tunel.
+tunnel: <UUID>
+credentials-file: /etc/cloudflared/tunel.json
+
+ingress:
+  - hostname: logitrack.<dominio>
+    service: http://web:80
+  - service: http_status:404

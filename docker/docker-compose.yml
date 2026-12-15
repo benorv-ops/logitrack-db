@@ -73,6 +73,29 @@ services:
         condition: service_healthy
     restart: unless-stopped
 
+# ------------------------------------------------------------
+# Solo en AWS (paso 11): tunel de Cloudflare.
+# Arranca solo con COMPOSE_PROFILES=aws en el .env (la EC2).
+# En logidocker no se activa: db, web y simulador no cambian.
+# Secretos fuera del repositorio: secretos/config.yml y tunel.json
+# (plantilla en docker/tunel/config.yml.example).
+# ------------------------------------------------------------
+  tunel:
+    image: cloudflare/cloudflared:2026.11.1
+    container_name: logitrack-tunel
+    profiles: ["aws"]
+    user: "1000:1000"
+    mem_limit: 128m
+    command: ["tunnel", "--no-autoupdate", "--config", "/etc/cloudflared/config.yml", "run"]
+    volumes:
+      - ../secretos/config.yml:/etc/cloudflared/config.yml:ro
+      - ../secretos/tunel.json:/etc/cloudflared/tunel.json:ro
+    networks:
+      - frontal
+    depends_on:
+      - web
+    restart: unless-stopped
+
 volumes:
   pgdata:
 

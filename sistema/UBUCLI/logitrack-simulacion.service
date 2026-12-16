@@ -1,0 +1,8 @@
+[Unit]
+Description=LogiTrack-DB: avance de la simulacion GPS
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=simulador
+ExecStart=/usr/bin/psql -h localhost -U simulador1 -d logitrack_db -w -q -t -c "SET ROLE rol_simulacion; SELECT logitrack.avanzar_simulacion();"

@@ -1,0 +1,11 @@
+[Unit]
+Description=LogiTrack-DB: simulacion GPS cada 15 segundos
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=15s
+AccuracySec=1s
+Unit=logitrack-simulacion.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,9 @@
+[Unit]
+Description=Sube las copias de logitrack de BETA a Amazon S3
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=copias
+ExecStart=/usr/local/bin/subir_s3.sh

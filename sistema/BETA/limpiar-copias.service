@@ -1,0 +1,7 @@
+[Unit]
+Description=Borra las copias de logitrack con mas de 14 dias
+
+[Service]
+Type=oneshot
+User=copias
+ExecStart=/usr/local/bin/limpiar_copias.sh

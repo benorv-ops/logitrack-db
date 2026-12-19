@@ -54,6 +54,9 @@ Exportación con `\copy` a CSV con cabecera y UTF-8: por ejemplo, un resumen de 
 - Acceso desde Internet por **Cloudflare Tunnel** (sin abrir puertos) con autenticación básica
   de Apache delante.
 
+![Panel con la simulación de las rutas 8 y 9](docs/panel_simulacion.gif)
+*Grabación del panel (acelerada): las dos furgonetas salen del local y el mapa se actualiza cada 15 s por AJAX.*
+
 ### Validación
 
 32 pruebas del núcleo superadas (16 de ellas de rechazo) y 37 pruebas de la ampliación.
@@ -79,7 +82,7 @@ sql/        scripts de la base de datos (00 a 15) y puntos de las rutas GPS
 web/        panel PHP (páginas, panel.js, estilos, Leaflet y JsBarcode)
 sistema/    copias 3-2-1 y simulación con systemd (servidor y servidor de archivos)
 docker/     docker-compose.yml, .env.example, Dockerfiles de db y web, script del simulador y plantilla del túnel
-docs/       diagramas de arquitectura (3)
+docs/       diagramas de arquitectura (3) y GIF del panel
 ```
 ## Arrancar en local
 

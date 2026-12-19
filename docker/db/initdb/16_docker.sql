@@ -88,12 +88,14 @@ BEGIN
            WHERE pr.ruta_id = r.ruta_id);
 
     -- 2. Reiniciar: finalizada hace 2 minutos o mas
+    --    y solo antes de las 22:30, para que ninguna ruta cruce la medianoche
     DELETE FROM logitrack.posiciones_gps pg
     WHERE pg.ruta_id IN (SELECT r.ruta_id
                          FROM logitrack.rutas r
                          WHERE r.ruta_id IN (8, 9)
                            AND r.estado_ruta = 'finalizada'
-                           AND r.fecha + r.hora_llegada + INTERVAL '2 minutes' <= LOCALTIMESTAMP);
+                           AND r.fecha + r.hora_llegada + INTERVAL '2 minutes' <= LOCALTIMESTAMP
+                           AND LOCALTIME < TIME '22:30');
 
     UPDATE logitrack.rutas r
     SET estado_ruta = 'en_curso',
@@ -102,7 +104,8 @@ BEGIN
         hora_llegada = NULL
     WHERE r.ruta_id IN (8, 9)
       AND r.estado_ruta = 'finalizada'
-      AND r.fecha + r.hora_llegada + INTERVAL '2 minutes' <= LOCALTIMESTAMP;
+      AND r.fecha + r.hora_llegada + INTERVAL '2 minutes' <= LOCALTIMESTAMP
+      AND LOCALTIME < TIME '22:30';
 
     -- 3. Avanzar un punto las rutas en curso
     SELECT logitrack.avanzar_simulacion() INTO v_insertadas;
